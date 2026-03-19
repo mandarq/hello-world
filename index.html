@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coworking Room Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">Conference room availability</p>
+          <h1>Track one shared room without the spreadsheet chaos.</h1>
+          <p class="hero-copy">
+            Keep a live room schedule, see whether the space is currently busy,
+            and help coworkers add the room to calendar invites using a dedicated
+            room email address.
+          </p>
+        </div>
+        <div class="status-panel" id="statusPanel">
+          <p class="status-label">Current room status</p>
+          <p class="status-value" id="roomState">Available</p>
+          <p class="status-subtext" id="statusDetails">
+            No active booking right now.
+          </p>
+          <div class="status-chip-list">
+            <span class="status-chip">Today</span>
+            <span class="status-chip" id="bookingCountChip">0 bookings</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-layout">
+        <div class="stack-column">
+          <section class="card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Setup</p>
+                <h2>Room settings</h2>
+              </div>
+              <p class="section-copy">
+                Add the room's display name and shared email resource.
+              </p>
+            </div>
+
+            <form id="settingsForm" class="form-grid compact-grid">
+              <label>
+                Room name
+                <input
+                  type="text"
+                  id="roomName"
+                  placeholder="Sunlight Room"
+                  maxlength="80"
+                />
+              </label>
+              <label>
+                Room email
+                <input
+                  type="email"
+                  id="roomEmail"
+                  placeholder="sunlight-room@coworking.com"
+                />
+              </label>
+              <button type="submit" class="primary-button">Save settings</button>
+            </form>
+
+            <div class="tip-box">
+              <h3>How the calendar workflow works</h3>
+              <ol>
+                <li>Create a mailbox or resource calendar for the room.</li>
+                <li>Tell coworkers to add that email address to meeting invites.</li>
+                <li>
+                  Once accepted, Google Workspace / Microsoft 365 can show the
+                  room as busy automatically.
+                </li>
+                <li>
+                  This app acts as the room dashboard and can generate an ICS file
+                  for quick booking.
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Book the room</p>
+                <h2>Create a booking</h2>
+              </div>
+              <p class="section-copy">
+                Save it locally here and optionally generate a calendar file.
+              </p>
+            </div>
+
+            <form id="bookingForm" class="form-grid">
+              <label>
+                Meeting title
+                <input type="text" id="bookingTitle" placeholder="Team sync" required />
+              </label>
+              <label>
+                Host name
+                <input type="text" id="hostName" placeholder="Taylor" required />
+              </label>
+              <label>
+                Host email
+                <input type="email" id="hostEmail" placeholder="taylor@example.com" required />
+              </label>
+              <label>
+                Start time
+                <input type="datetime-local" id="startTime" required />
+              </label>
+              <label>
+                End time
+                <input type="datetime-local" id="endTime" required />
+              </label>
+              <label class="full-width">
+                Notes
+                <textarea
+                  id="bookingNotes"
+                  placeholder="Video call, client meeting, training session..."
+                  rows="3"
+                ></textarea>
+              </label>
+              <div class="full-width action-row">
+                <button type="submit" class="primary-button">Save booking</button>
+                <button type="button" id="downloadIcsButton" class="secondary-button">
+                  Download ICS invite
+                </button>
+              </div>
+            </form>
+            <p class="helper-text" id="formMessage" aria-live="polite"></p>
+          </section>
+        </div>
+
+        <div class="stack-column">
+          <section class="card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">At a glance</p>
+                <h2>Upcoming bookings</h2>
+              </div>
+              <button id="clearAllButton" class="ghost-button">Clear all</button>
+            </div>
+            <div id="scheduleList" class="schedule-list"></div>
+          </section>
+
+          <section class="card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Share with coworkers</p>
+                <h2>Booking checklist</h2>
+              </div>
+            </div>
+            <ul class="checklist">
+              <li>Open your normal calendar app.</li>
+              <li>Invite the room email as an attendee/resource.</li>
+              <li>Match the date/time with this dashboard booking.</li>
+              <li>Display this page on an iPad or lobby screen if helpful.</li>
+            </ul>
+            <div class="share-box">
+              <label>
+                Copy room email
+                <div class="copy-row">
+                  <input type="text" id="shareEmail" readonly value="" />
+                  <button id="copyEmailButton" class="secondary-button" type="button">
+                    Copy
+                  </button>
+                </div>
+              </label>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <template id="bookingItemTemplate">
+      <article class="booking-item">
+        <div>
+          <p class="booking-time"></p>
+          <h3 class="booking-title"></h3>
+          <p class="booking-meta"></p>
+          <p class="booking-notes"></p>
+        </div>
+        <button type="button" class="ghost-button delete-booking">Delete</button>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
